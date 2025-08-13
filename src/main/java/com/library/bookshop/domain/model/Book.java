@@ -1,4 +1,4 @@
-package com.library.bookshop.model;
+package com.library.bookshop.domain.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

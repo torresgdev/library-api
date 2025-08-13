@@ -1,6 +1,6 @@
-package com.library.bookshop.repository;
+package com.library.bookshop.infrastructure.persistance;
 
-import com.library.bookshop.model.Book;
+import com.library.bookshop.domain.model.Book;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

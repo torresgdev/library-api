@@ -1,4 +1,4 @@
-package com.library.bookshop.dto;
+package com.library.bookshop.application.dto;
 
 import java.time.LocalDateTime;
 
