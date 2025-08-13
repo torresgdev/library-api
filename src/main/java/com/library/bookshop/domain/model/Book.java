@@ -1,5 +1,6 @@
 package com.library.bookshop.domain.model;
 
+import com.library.bookshop.application.dto.BookRegisterDTO;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -42,4 +43,18 @@ public class Book {
 
     @PreUpdate
     void onUpdate() {updatedAt = LocalDateTime.now();}
+
+    public Book(String name, String description, String category) {
+        this.name = name;
+        this.description = description;
+        this.category = category;
+    }
+
+    public static Book from(BookRegisterDTO registerDTO) {
+        Book book = new Book();
+        book.setName(registerDTO.name());
+        book.setDescription(registerDTO.description());
+        book.setCategory(registerDTO.category());
+        return book;
+    }
 }
