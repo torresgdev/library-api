@@ -67,7 +67,9 @@ Documentação Interativa (Swagger UI)
 Acesse a URL para visualizar e testar todos os endpoints:
 
 http://localhost:8080/swagger-ui.html
-![img.png](img.png)
+
+
+                        ![img.png](img.png)
 
 ---
 ## 🏗️ Arquitetura do Projeto
@@ -79,5 +81,16 @@ application: Gerencia a lógica da aplicação, com serviços (BookService) e ob
 
 infrastructure: Lida com a persistência de dados (BookRepository), controladores (BookController) e outras configurações externas.
 
+---
+## 💡 Próximos Passos (Roadmap)
+Futuramente, a API pode ser expandida com as seguintes funcionalidades:
+
+Autenticação e Autorização: Implementar a lógica de autenticação com JWT e autorização de rotas com Spring Security.
+
+Categorias: Adicionar uma entidade Category e relacioná-la com Book.
+
+Usuários: Adicionar a entidade User e associar livros a usuários (leitores/autores).
+
+Testes: Adicionar testes unitários e de integração para garantir a estabilidade.
 ---
 Desenvolvido por Gabriel Torres
