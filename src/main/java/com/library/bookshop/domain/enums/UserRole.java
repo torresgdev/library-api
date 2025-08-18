@@ -1,5 +1,8 @@
 package com.library.bookshop.domain.enums;
 
+import com.library.bookshop.application.dto.UserRegisterDTO;
+import com.library.bookshop.domain.model.User;
+
 public enum UserRole {
     ADMIN("admin"),
     USER("user");
@@ -13,4 +16,5 @@ public enum UserRole {
     public String getRole() {
         return  role;
     }
+
 }

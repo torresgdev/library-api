@@ -1,5 +1,7 @@
 package com.library.bookshop.domain.model;
 
+import com.library.bookshop.application.dto.BookRegisterDTO;
+import com.library.bookshop.application.dto.UserRegisterDTO;
 import com.library.bookshop.domain.enums.UserRole;
 import jakarta.persistence.*;
 import lombok.*;
@@ -40,13 +42,6 @@ public class User implements UserDetails {
         this.role = role;
     }
 
-    public User(UUID id, String username, String password, UserRole role) {
-        this.id = id;
-        this.username = username;
-        this.password = password;
-        this.role = role;
-    }
-
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
 
@@ -74,5 +69,12 @@ public class User implements UserDetails {
         return true;
     }
 
+    public static User from(UserRegisterDTO userRegisterDTO) {
+        User user = new User();
+        user.setUsername(userRegisterDTO.username());
+        user.setPassword(userRegisterDTO.password());
+        user.setRole(UserRole.USER);
+        return user;
+    }
 
 }
