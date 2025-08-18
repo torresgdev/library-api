@@ -69,12 +69,6 @@ public class User implements UserDetails {
         return true;
     }
 
-    public static User from(UserRegisterDTO userRegisterDTO) {
-        User user = new User();
-        user.setUsername(userRegisterDTO.username());
-        user.setPassword(userRegisterDTO.password());
-        user.setRole(UserRole.USER);
-        return user;
-    }
+
 
 }
