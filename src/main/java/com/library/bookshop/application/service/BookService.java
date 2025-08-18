@@ -55,7 +55,7 @@ public class BookService {
         // find by id
     public BookResponseDTO findById(Long id) {
         Book book = bookRepository.findById(id)
-                .orElseThrow(() -> new BookNotFoundException("Livro com ID: "+id+" não existe"));
+                .orElseThrow(() -> new BookNotFoundException("Livro com ID: "+id+ "não existe"));
 
         return new BookResponseDTO(book);
     }

@@ -2,8 +2,10 @@ package com.library.bookshop;
 
 
 import com.library.bookshop.application.dto.BookRegisterDTO;
+import com.library.bookshop.application.dto.BookUpdateDTO;
 import com.library.bookshop.application.service.BookService;
 import com.library.bookshop.domain.exception.BookAlreadyExistsException;
+import com.library.bookshop.domain.exception.BookNotFoundException;
 import com.library.bookshop.domain.model.Book;
 import com.library.bookshop.infrastructure.persistance.BookRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -13,6 +15,9 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.List;
+import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -69,4 +74,74 @@ public class BookServiceTest {
         then(repository).should(times(1)).existsByName(register.name());
         then(repository).should(never()).save(any(Book.class));
     }
+
+    @Test
+    @DisplayName("Deve retornar uma lista com todos os Lirvors registrados")
+    void shouldReturnListWithBooks() {
+        var bookList = List.of(book, new Book());
+        given(repository.findAll()).willReturn(bookList);
+
+        var result = service.findAll();
+
+        assertThat(result).isNotNull().hasSize(2);
+        assertThat(result.get(0).name()).isEqualTo(bookList.get(0).getName());
+
+        then(repository).should(times(1)).findAll();
+    }
+
+    @Test
+    @DisplayName("Deve buscar um livro por ID com sucesso")
+    void shouldReturnBookById_Success() {
+        given(repository.findById(book.getId())).willReturn(Optional.of(book));
+
+        var result = service.findById(book.getId());
+
+        assertThat(result).isNotNull();
+        assertThat(result.id()).isEqualTo(book.getId());
+
+        then(repository).should(times(1)).findById(book.getId());
+    }
+
+    @Test
+    @DisplayName("Deve lançar uma Exception quando o livro não for encontrado por ID")
+    void shouldReturnBookById_Fail() {
+        given(repository.findById(book.getId())).willReturn(Optional.empty());
+
+        assertThatThrownBy(() -> service.findById(book.getId())).isInstanceOf(BookNotFoundException.class)
+                .hasMessage("Livro com ID: " +book.getId()+ "não existe");
+
+        then(repository).should(times(1)).findById(book.getId());
+    }
+
+    @Test
+    @DisplayName("Deve atualizar um livro com sucesso")
+    void shouldUpdateBook_Success() {
+        var updateDTO = new BookUpdateDTO(Optional.of("Novo Título"), Optional.empty(), Optional.empty());
+
+        given(repository.findById(book.getId())).willReturn(Optional.of(book));
+        given(repository.save(any(Book.class))).willReturn(book);
+
+        var result = service.updateBook(book.getId(), updateDTO);
+
+        assertThat(result).isNotNull();
+        assertThat(result.name()).isEqualTo("Novo Título");
+
+        then(repository).should(times(1)).findById(book.getId());
+        then(repository).should(times(1)).save(any(Book.class));
+
+    }
+
+    @Test
+    @DisplayName("Deve lançar uma exception ao tentar atualizar um livro nao encontrado")
+    void shouldNotUpdateBook() {
+        var update = new BookUpdateDTO(Optional.of("Novo Título"), Optional.empty(), Optional.empty());
+        given(repository.findById(book.getId())).willReturn(Optional.empty());
+
+        assertThatThrownBy(()-> service.updateBook(book.getId(), update)).isInstanceOf(BookNotFoundException.class).hasMessage("Livro com ID: " +book.getId()+ "não existe");
+
+        then(repository).should(times(1)).findById(book.getId());
+        then(repository).should(never()).save(any(Book.class));
+    }
+
+
 }
