@@ -64,7 +64,7 @@ public class BookService {
         //update book
     public BookResponseDTO updateBook(Long id, BookUpdateDTO updateDTO) {
         Book bookToUpdate = bookRepository.findById(id)
-                .orElseThrow(()-> new BookNotFoundException("Livro com ID: "+id+" não existe"));
+                .orElseThrow(()-> new BookNotFoundException("Livro com ID: "+id+ "não existe"));
 
         updateDTO.name().ifPresent(bookToUpdate::setName);
         updateDTO.description().ifPresent(bookToUpdate::setDescription);
@@ -80,7 +80,7 @@ public class BookService {
         //delete book
     public void deleteBook(Long id) {
         if(!bookRepository.existsById(id)){
-            throw new BookNotFoundException("Livro com ID :"+id+" não existe");
+            throw new BookNotFoundException("Livro com ID: "+id+ "não existe");
         }
         bookRepository.deleteById(id);
     }

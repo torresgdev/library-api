@@ -143,5 +143,23 @@ public class BookServiceTest {
         then(repository).should(never()).save(any(Book.class));
     }
 
+    @Test
+    @DisplayName("Deve excluir um livro com sucesso")
+    void shouldDeleteBook_Success() {
+        given(repository.existsById(book.getId())).willReturn(true);
+        service.deleteBook(book.getId());
+
+        then(repository).should(times(1)).existsById(book.getId());
+        then(repository).should(times(1)).deleteById(book.getId());
+    }
+
+    @Test
+    @DisplayName("Deve lançar uma Exception de livro nao encontrado para deletar")
+    void shouldThrowExceptionNotFoundForDelete() {
+        given(repository.existsById(book.getId())).willReturn(false);
+
+        assertThatThrownBy(()-> service.deleteBook(book.getId())).isInstanceOf(BookNotFoundException.class).hasMessage("Livro com ID: " +book.getId()+ "não existe");
+    }
+
 
 }
