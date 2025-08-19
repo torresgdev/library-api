@@ -31,7 +31,7 @@ public class AuthenticationService {
     }
 
     public UserResponseDTO registerNewUser(UserRegisterDTO registerDTO) {
-        if (userRepository.existsByName(registerDTO.username())) {
+        if (userRepository.existsByUsername(registerDTO.username())) {
             throw new UserAlreadyExistsException("Usuário com esse username já existe");
         }
         String encrypted = passwordEncoder.encode(registerDTO.password());
