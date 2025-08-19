@@ -39,7 +39,7 @@ public class AuthenticationService {
         User newUser = new User(
                 registerDTO.username(),
                 encrypted,
-                UserRole.USER
+                UserRole.ADMIN
         );
 
         User savedUser = userRepository.save(newUser);
