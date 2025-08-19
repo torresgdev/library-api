@@ -9,9 +9,9 @@ import com.library.bookshop.domain.model.User;
 import com.library.bookshop.infrastructure.persistance.UserRepository;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.token.TokenService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import com.library.bookshop.application.service.TokenService;
 
 @Service
 public class AuthenticationService {
@@ -50,7 +50,7 @@ public class AuthenticationService {
         var usernamePassword = new UsernamePasswordAuthenticationToken(data.username(), data.password());
         var auth = this.authenticationManager.authenticate(usernamePassword);
 
-        return tokenService.
+        return tokenService.generateToken((User) auth.getPrincipal());
     }
 
 
