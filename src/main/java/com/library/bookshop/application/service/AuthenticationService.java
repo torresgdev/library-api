@@ -1,6 +1,7 @@
 package com.library.bookshop.application.service;
 
 import com.library.bookshop.application.dto.AuthenticationDTO;
+import com.library.bookshop.application.dto.LoginResponseDTO;
 import com.library.bookshop.application.dto.UserRegisterDTO;
 import com.library.bookshop.application.dto.UserResponseDTO;
 import com.library.bookshop.domain.enums.UserRole;
@@ -46,11 +47,13 @@ public class AuthenticationService {
         return new UserResponseDTO(savedUser);
     }
 
-    public String login(AuthenticationDTO data) {
+    public LoginResponseDTO login(AuthenticationDTO data) {
         var usernamePassword = new UsernamePasswordAuthenticationToken(data.username(), data.password());
         var auth = this.authenticationManager.authenticate(usernamePassword);
+        var user = (User) auth.getPrincipal();
+        var token = tokenService.generateToken(user);
 
-        return tokenService.generateToken((User) auth.getPrincipal());
+        return new LoginResponseDTO(token);
     }
 
 

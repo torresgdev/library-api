@@ -1,6 +1,8 @@
 package com.library.bookshop.infrastructure.controller;
 
 
+import com.library.bookshop.application.dto.AuthenticationDTO;
+import com.library.bookshop.application.dto.LoginResponseDTO;
 import com.library.bookshop.application.dto.UserRegisterDTO;
 import com.library.bookshop.application.dto.UserResponseDTO;
 import com.library.bookshop.application.service.AuthenticationService;
@@ -28,5 +30,8 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<>
+    public ResponseEntity<LoginResponseDTO> login(@RequestBody @Valid AuthenticationDTO authDTO) {
+        LoginResponseDTO loginResponseDTO = authService.login(authDTO);
+        return ResponseEntity.ok(loginResponseDTO);
+    }
 }
